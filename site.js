@@ -77,9 +77,9 @@ const BIO={
 /* ==== vykreslenie (každá stránka si vezme len to, čo na nej je) ==== */
 const $=id=>document.getElementById(id);
 const EN=document.documentElement.lang==='en',BASE=EN?'../':'';
-const L=EN?{days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],daysF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],end:'Final',next:'Next',tbc:'time TBC',home:'Home',away:'Away',homeT:'Home',awayT:'Away',nextm:'Next game · Girls U17, regular season',full:'Full schedule',nextg:'Next game',aft:'afternoon',fr:'Friendly',nextfr:'Next game · Friendly',pos:'Position',ht:'Height',wt:'Weight',tbd:'Position and height coming soon.',soon:'Bio coming soon.',staffBack:'Back to coaching staff',season:'Season 2026/27 totals',roster:'Back to roster',bioNone:'Player not found.',bioNote:'Season totals from slovakbasket.sk. More about the player coming soon.',st:'Overview',pv:'Preview',live:'LIVE',liveT:'Live on slovakbasket.sk',close:'Close',W:'W',P:'L',
+const L=EN?{days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],daysF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],end:'Final',next:'Next',tbc:'time TBC',home:'Home',away:'Away',homeT:'Home',awayT:'Away',nextm:'Next game | Girls U17, regular season',full:'Full schedule',nextg:'Next game',aft:'afternoon',fr:'Friendly',nextfr:'Next game | Friendly',pos:'Position',ht:'Height',wt:'Weight',tbd:'Position and height coming soon.',soon:'Bio coming soon.',staffBack:'Back to coaching staff',season:'Season 2026/27 totals',roster:'Back to roster',bioNone:'Player not found.',bioNote:'Season totals from slovakbasket.sk. More about the player coming soon.',st:'Overview',pv:'Preview',live:'LIVE',liveT:'Live on slovakbasket.sk',close:'Close',W:'W',P:'L',
   tab:['#','Team','GP','W','L','Score','Pts'],pl:['#','Player','Min','Pts','Reb','Ast','Stl','2PT','3PT','FG','FT']}
- :{days:['Ne','Po','Ut','St','Št','Pi','So'],daysF:['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],end:'Koniec',next:'Ďalší',tbc:'čas upresníme',home:'Doma',away:'Vonku',homeT:'Domáci',awayT:'Hostia',nextm:'Najbližší zápas · Kadetky U17, základná časť',full:'Celý program',nextg:'Ďalší zápas',aft:'poobede',fr:'Prípravný',nextfr:'Najbližší zápas · Prípravný zápas',pos:'Pozícia',ht:'Výška',wt:'Váha',tbd:'Pozíciu a výšku doplníme.',soon:'Bio pripravujeme.',staffBack:'Späť na realizačný tím',season:'Sezóna 2026/27 spolu',roster:'Späť na súpisku',bioNone:'Hráčku sme nenašli.',bioNote:'Súčty za sezónu zo slovakbasket.sk. Viac o hráčke pripravujeme.',st:'Prehľad',pv:'Pred zápasom',live:'LIVE',liveT:'Naživo na slovakbasket.sk',close:'Zavrieť',W:'V',P:'P',
+ :{days:['Ne','Po','Ut','St','Št','Pi','So'],daysF:['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],end:'Koniec',next:'Ďalší',tbc:'čas upresníme',home:'Doma',away:'Vonku',homeT:'Domáci',awayT:'Hostia',nextm:'Najbližší zápas | Kadetky U17, základná časť',full:'Celý program',nextg:'Ďalší zápas',aft:'poobede',fr:'Prípravný',nextfr:'Najbližší zápas | Prípravný zápas',pos:'Pozícia',ht:'Výška',wt:'Váha',tbd:'Pozíciu a výšku doplníme.',soon:'Bio pripravujeme.',staffBack:'Späť na realizačný tím',season:'Sezóna 2026/27 spolu',roster:'Späť na súpisku',bioNone:'Hráčku sme nenašli.',bioNote:'Súčty za sezónu zo slovakbasket.sk. Viac o hráčke pripravujeme.',st:'Prehľad',pv:'Pred zápasom',live:'LIVE',liveT:'Naživo na slovakbasket.sk',close:'Zavrieť',W:'V',P:'P',
   tab:['#','Tím','Z','V','P','Skóre','Body'],pl:['#','Hráčka','Min','Body','Doskoky','Asistencie','Zisky','Za 2 b.','Za 3 b.','Streľba spolu','Trestné hody']};
 const DAYS=L.days;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -99,7 +99,7 @@ if(rail){
   rail.innerHTML=GAMES.map(g=>{const p=g.us!==null;
     const u=mu(g),tg=u?'a':'div';
     const lv=isLive(g),lu=lv?u.replace(/preview$/,'overview'):u;
-    return `<${tg} class="ev${g===nx?' nx':''}${lv?' live':''}"${u?` href="${lu}" target="_blank" rel="noopener" title="${lv?L.liveT:(g.us!==null?L.st:L.pv)}"`:''}${g===nx?' id="ev-nx"':''}><div class="dt"><span>${dt(g.d)}</span><em>${lv?`<b class="lvb">${L.live}</b>`:(p?L.end:(g===nx?L.next:esc(g.t||(g.aft?L.aft:'—'))))}</em></div><div class="op">${lg(g.op)}<span>${vs(g)}</span></div><div class="rs">${p?wl(g)+' '+g.us+' – '+g.o:(lv?(g.live||L.liveT):(g.t?g.t:(g.aft?L.aft:L.tbc)))}</div><div class="lk">${g.fr?L.fr+' · ':''}${g.h?L.home:L.away}${u&&g.us!==null?' · '+L.st:''}</div></${tg}>`}).join('');
+    return `<${tg} class="ev${g===nx?' nx':''}${lv?' live':''}"${u?` href="${lu}" target="_blank" rel="noopener" title="${lv?L.liveT:(g.us!==null?L.st:L.pv)}"`:''}${g===nx?' id="ev-nx"':''}><div class="dt"><span>${dt(g.d)}</span><em>${lv?`<b class="lvb">${L.live}</b>`:(p?L.end:(g===nx?L.next:esc(g.t||(g.aft?L.aft:'—'))))}</em></div><div class="op">${lg(g.op)}<span>${vs(g)}</span></div><div class="rs">${p?wl(g)+' '+g.us+' – '+g.o:(lv?(g.live||L.liveT):(g.t?g.t:(g.aft?L.aft:L.tbc)))}</div><div class="lk">${g.fr?L.fr+' | ':''}${g.h?L.home:L.away}${u&&g.us!==null?' | '+L.st:''}</div></${tg}>`}).join('');
   const n=$('ev-nx');if(n)rail.scrollLeft=Math.max(0,n.offsetLeft-rail.offsetLeft-190*2);
   const step=()=>{const W=rail.querySelector('.ev').offsetWidth;
     if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2)rail.scrollTo({left:0});else rail.scrollBy({left:W});};
@@ -116,7 +116,7 @@ if($('next-m')&&nx){const me=`<div class="tm">${lg(US,'big')}<b>${esc(US)}</b><s
 if($('arch-rec'))$('arch-rec').textContent=rec;
 
 if($('sched'))$('sched').innerHTML=GAMES.map(g=>{const p=g.us!==null;
-  return `<tr${g===nx?' class="nx"':''}><td>${dt(g.d)} ${g.d.slice(0,4)}</td><td>${esc(g.t||(g.aft?L.aft:'—'))}</td><td><span class="tmc">${lg(g.op)}${vs(g)}<small class="ha">${g.fr?L.fr+' · ':''}${g.h?L.home:L.away}</small></span></td><td class="hide">${esc(g.v)}</td><td class="n res">${p?wl(g)+` ${g.us} – ${g.o}`:(g===nx?L.nextg:'')}${p&&g.m?`<a class="bx" href="${mu(g)}" target="_blank" rel="noopener">${L.st}</a>`:''}</td></tr>`}).join('');
+  return `<tr${g===nx?' class="nx"':''}><td>${dt(g.d)} ${g.d.slice(0,4)}</td><td>${esc(g.t||(g.aft?L.aft:'—'))}</td><td><span class="tmc">${lg(g.op)}${vs(g)}<small class="ha">${g.fr?L.fr+' | ':''}${g.h?L.home:L.away}</small></span></td><td class="hide">${esc(g.v)}</td><td class="n res">${p?wl(g)+` ${g.us} – ${g.o}`:(g===nx?L.nextg:'')}${p&&g.m?`<a class="bx" href="${mu(g)}" target="_blank" rel="noopener">${L.st}</a>`:''}</td></tr>`}).join('');
 
 const POS=EN?{R:'Guard',K:'Forward',P:'Center'}:{R:'Rozohrávačka',K:'Krídlo',P:'Pivotka'};
 const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd">–</span>';
@@ -145,7 +145,7 @@ function plTable(){
 // profil člena realizačného tímu: clen.html#id
 function renderStaff(){const el=$('clen');if(!el)return;const m=STAFF.find(x=>x[0]===location.hash.slice(1));const h=document.querySelector('.page-h h1');
   if(!m){el.innerHTML=`<p><a class="btn" href="realizacny-tim.html">${L.staffBack}</a></p>`;return;}
-  if(h)h.textContent=m[1];document.title=m[1]+' · Get Results Academy';const bio=EN?m[5]:m[4];
+  if(h)h.textContent=m[1];document.title=m[1]+' | Get Results Academy';const bio=EN?m[5]:m[4];
   el.innerHTML=`<p class="meta" style="margin:0 0 14px">${esc(EN?m[3]:m[2])}</p><p class="lead">${bio?esc(bio):L.soon}</p><p style="margin-top:22px"><a class="btn" href="realizacny-tim.html">${L.staffBack}</a></p>`;}
 const ini=n=>n.replace(/^(MUDr\.|Mgr\.|Ing\.|PhDr\.|Bc\.)\s*/,'').split(',')[0].split(' ').map(w=>w[0]).join('').slice(0,2);
 const sph=m=>(typeof PHOTOS!=='undefined'&&PHOTOS.includes(m[0]))?`<img src="${BASE}assets/staff/${m[0]}.jpg" alt="">`:`<span aria-hidden="true">${esc(ini(m[1]))}</span>`;
@@ -174,7 +174,7 @@ function renderNews(){
   const per=+newsEl.dataset.per||10,pages=Math.max(1,Math.ceil(NEWS.length/per));
   let pg=+((location.hash.match(/^#strana-(\d+)$/)||[])[1]||1);if(newsEl.dataset.nopager)pg=1;pg=Math.min(Math.max(pg,1),pages);
   const fdate=s=>{const x=new Date(s+'T12:00:00');return EN?x.getDate()+' '+MON[x.getMonth()]+' '+x.getFullYear():x.getDate()+'. '+(x.getMonth()+1)+'. '+x.getFullYear()};
-  newsEl.innerHTML=NEWS.slice((pg-1)*per,pg*per).map(n=>(EN&&n.en)?{...n,...n.en}:n).map(n=>`<li><span class="meta">${fdate(n.d)} · ${esc(n.tag)}</span><h3>${esc(n.t)}</h3><p>${esc(n.p)}</p></li>`).join('');
+  newsEl.innerHTML=NEWS.slice((pg-1)*per,pg*per).map(n=>(EN&&n.en)?{...n,...n.en}:n).map(n=>`<li><span class="meta">${fdate(n.d)} | ${esc(n.tag)}</span><h3>${esc(n.t)}</h3><p>${esc(n.p)}</p></li>`).join('');
   const pr=$('pager');if(!pr)return;
   pr.innerHTML=pages<2?'':Array.from({length:pages},(_,i)=>`<a href="#strana-${i+1}"${i+1===pg?' aria-current="page"':''}>${i+1}</a>`).join('');
 }
@@ -184,7 +184,7 @@ if(newsEl){renderNews();addEventListener('hashchange',()=>{renderNews();scrollTo
 function renderBio(){const el=$('bio');if(!el)return;const n=+location.hash.slice(1),p=PLAYERS.find(x=>x[0]===n);
   const h=document.querySelector('.page-h h1');
   if(!p){el.innerHTML=`<p>${L.bioNone} <a class="pn" href="supiska.html">${L.roster}</a></p>`;return;}
-  if(h)h.innerHTML=`<span class="bno">#${p[0]}</span>${esc(p[1])}`;document.title=p[1]+' · Get Results Academy';
+  if(h)h.innerHTML=`<span class="bno">#${p[0]}</span>${esc(p[1])}`;document.title=p[1]+' | Get Results Academy';
   const sp=x=>x.split('/').map(Number),pct=([m,a])=>a?Math.round(m/a*100)+' %':'–';
   const two=sp(p[7]),three=sp(p[8]),fg=[two[0]+three[0],two[1]+three[1]],ft=sp(p[9]);
   const t=(v,k)=>`<div><b>${v}</b><span>${k}</span></div>`;
@@ -192,7 +192,7 @@ function renderBio(){const el=$('bio');if(!el)return;const n=+location.hash.slic
   el.innerHTML=`<div class="tiles bio">${t(bb.pos,L.pos)}${t(bb.h,L.ht)}</div>${bb.has?'':`<p class="note" style="margin:-6px 0 26px">${L.tbd}</p>`}
   <div class="mh keep"><h2>${L.season}</h2></div>
   <div class="tiles">${t(p[3],L.pl[3])}${t(p[4],L.pl[4])}${t(p[5],L.pl[5])}${t(p[6],L.pl[6])}${t(p[2],L.pl[2])}</div>
-  <div class="tiles">${t(pct(two),L.pl[7]+' · '+p[7])}${t(pct(three),L.pl[8]+' · '+p[8])}${t(pct(fg),L.pl[9]+' · '+fg.join('/'))}${t(pct(ft),L.pl[10]+' · '+p[9])}</div>
+  <div class="tiles">${t(pct(two),L.pl[7]+' | '+p[7])}${t(pct(three),L.pl[8]+' | '+p[8])}${t(pct(fg),L.pl[9]+' | '+fg.join('/'))}${t(pct(ft),L.pl[10]+' | '+p[9])}</div>
   <p class="note">${L.bioNote}</p>
   <p><a class="btn" href="supiska.html">${L.roster}</a></p>`;}
 if($('bio')){renderBio();addEventListener('hashchange',()=>{renderBio();scrollTo(0,0)});}
