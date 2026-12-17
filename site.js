@@ -1,6 +1,7 @@
 
 /* ==== ÚDAJE (zdroj slovakbasket.sk). Po zápase doplň skóre do GAMES. ==== */
 const US='BA Čaňa U16 (GRA)';
+// Odložené (SBA bez termínu, 17.12.2026): 135037 BAM Poprad vonku, 135038 BA Čaňa doma – vrátiť, keď SBA určí nový dátum
 const GAMES=[ // m: id zápasu na slovakbasket.sk, h: doma, us/o: body GRA / súpera, null = nehrané
  {d:'2026-09-27',m:134965,t:'11:00',op:'BKM Bardejov',h:false,us:81,o:35,v:'Športová hala Mier, Bardejov'},
  {d:'2026-10-10',m:134968,t:'13:00',op:'YOUNG ANGELS Košice B',h:false,us:94,o:56,v:'SOŠ priemyselných technológií, Košice-Šaca'},
@@ -11,8 +12,6 @@ const GAMES=[ // m: id zápasu na slovakbasket.sk, h: doma, us/o: body GRA / sú
  {d:'2026-11-20',m:134993,t:'18:30',op:'BA Čaňa',h:false,us:101,o:48,v:'ZŠ Pionierska, Čaňa'},
  {d:'2026-12-11',m:135026,t:'15:45',op:'BKM Lučenec Academy',h:false,us:75,o:64,v:'Športová hala ARENA, Lučenec'},
  {d:'2026-12-12',m:135006,t:'17:00',op:'BKM Bardejov',h:true,us:121,o:24,v:'SOŠ informačných technológií, Ostrovského 2333/1, 040 01 Košice'},
- {d:'2026-12-18',m:135037,t:'17:15',op:'BAM Poprad',h:false,us:null,v:'ZŠ Komenského, Poprad'},
- {d:'2026-12-20',m:135038,t:'12:00',op:'BA Čaňa',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského 2333/1, 040 01 Košice'},
  {d:'2027-01-05',t:'16:30',op:'Tygři Praha',h:false,us:null,v:'Sportovní hala Jeneč, Lidická 210, 252 61 Jeneč',fr:1}, // fr: prípravný zápas
  {d:'2027-01-07',t:'17:30',op:'HB Aritma',h:false,us:null,v:'Hala SK Aritma Praha, Nad Lávkou 672/5a, 160 00 Praha 6 – Vokovice',fr:1},
  {d:'2027-01-16',m:135017,t:'14:00',op:'YOUNG ANGELS Košice B',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského 2333/1, 040 01 Košice'},
@@ -78,9 +77,9 @@ const BIO={
 /* ==== vykreslenie (každá stránka si vezme len to, čo na nej je) ==== */
 const $=id=>document.getElementById(id);
 const EN=document.documentElement.lang==='en',BASE=EN?'../':'';
-const L=EN?{days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],end:'Final',next:'Next',tbc:'time TBC',home:'Home',away:'Away',homeT:'Home',awayT:'Away',nextm:'Next game · Girls U17, regular season',full:'Full schedule',nextg:'Next game',aft:'afternoon',fr:'Friendly',nextfr:'Next game · Friendly',pos:'Position',ht:'Height',wt:'Weight',tbd:'Position and height coming soon.',soon:'Bio coming soon.',staffBack:'Back to coaching staff',season:'Season 2026/27 totals',roster:'Back to roster',bioNone:'Player not found.',bioNote:'Season totals from slovakbasket.sk. More about the player coming soon.',st:'Overview',pv:'Preview',live:'LIVE',liveT:'Live on slovakbasket.sk',close:'Close',W:'W',P:'L',
+const L=EN?{days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],daysF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],end:'Final',next:'Next',tbc:'time TBC',home:'Home',away:'Away',homeT:'Home',awayT:'Away',nextm:'Next game · Girls U17, regular season',full:'Full schedule',nextg:'Next game',aft:'afternoon',fr:'Friendly',nextfr:'Next game · Friendly',pos:'Position',ht:'Height',wt:'Weight',tbd:'Position and height coming soon.',soon:'Bio coming soon.',staffBack:'Back to coaching staff',season:'Season 2026/27 totals',roster:'Back to roster',bioNone:'Player not found.',bioNote:'Season totals from slovakbasket.sk. More about the player coming soon.',st:'Overview',pv:'Preview',live:'LIVE',liveT:'Live on slovakbasket.sk',close:'Close',W:'W',P:'L',
   tab:['#','Team','GP','W','L','Score','Pts'],pl:['#','Player','Min','Pts','Reb','Ast','Stl','2PT','3PT','FG','FT']}
- :{days:['Ne','Po','Ut','St','Št','Pi','So'],end:'Koniec',next:'Ďalší',tbc:'čas upresníme',home:'Doma',away:'Vonku',homeT:'Domáci',awayT:'Hostia',nextm:'Najbližší zápas · Kadetky U17, základná časť',full:'Celý program',nextg:'Ďalší zápas',aft:'poobede',fr:'Prípravný',nextfr:'Najbližší zápas · Prípravný zápas',pos:'Pozícia',ht:'Výška',wt:'Váha',tbd:'Pozíciu a výšku doplníme.',soon:'Bio pripravujeme.',staffBack:'Späť na realizačný tím',season:'Sezóna 2026/27 spolu',roster:'Späť na súpisku',bioNone:'Hráčku sme nenašli.',bioNote:'Súčty za sezónu zo slovakbasket.sk. Viac o hráčke pripravujeme.',st:'Prehľad',pv:'Pred zápasom',live:'LIVE',liveT:'Naživo na slovakbasket.sk',close:'Zavrieť',W:'V',P:'P',
+ :{days:['Ne','Po','Ut','St','Št','Pi','So'],daysF:['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],end:'Koniec',next:'Ďalší',tbc:'čas upresníme',home:'Doma',away:'Vonku',homeT:'Domáci',awayT:'Hostia',nextm:'Najbližší zápas · Kadetky U17, základná časť',full:'Celý program',nextg:'Ďalší zápas',aft:'poobede',fr:'Prípravný',nextfr:'Najbližší zápas · Prípravný zápas',pos:'Pozícia',ht:'Výška',wt:'Váha',tbd:'Pozíciu a výšku doplníme.',soon:'Bio pripravujeme.',staffBack:'Späť na realizačný tím',season:'Sezóna 2026/27 spolu',roster:'Späť na súpisku',bioNone:'Hráčku sme nenašli.',bioNote:'Súčty za sezónu zo slovakbasket.sk. Viac o hráčke pripravujeme.',st:'Prehľad',pv:'Pred zápasom',live:'LIVE',liveT:'Naživo na slovakbasket.sk',close:'Zavrieť',W:'V',P:'P',
   tab:['#','Tím','Z','V','P','Skóre','Body'],pl:['#','Hráčka','Min','Body','Doskoky','Asistencie','Zisky','Za 2 b.','Za 3 b.','Streľba spolu','Trestné hody']};
 const DAYS=L.days;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -112,7 +111,7 @@ if(rail){
 
 if($('next-m')&&nx){const me=`<div class="tm">${lg(US,'big')}<b>${esc(US)}</b><small>${nx.h?L.homeT:L.awayT}</small></div>`,
   op=`<div class="tm">${lg(nx.op,'big')}<b>${esc(nx.op)}</b><small>${nx.h?L.awayT:L.homeT}</small></div>`;
-  $('next-m').innerHTML=`<span class="meta">${nx.fr?L.nextfr:L.nextm}</span><div class="vsrow">${nx.h?me+'<div class="mid">VS</div>'+op:op+'<div class="mid">VS</div>'+me}</div><div class="vsrow one"><div class="mid">${dt(nx.d)}<small>${esc(nx.t||(nx.aft?L.aft:L.tbc))}</small></div></div><div class="info"><span>${esc(nx.v)}</span><a href="program.html">${L.full}</a></div>`;}
+  $('next-m').innerHTML=`<span class="meta">${nx.fr?L.nextfr:L.nextm}</span><div class="vsrow">${nx.h?me+'<div class="mid">VS</div>'+op:op+'<div class="mid">VS</div>'+me}</div><div class="vsrow one"><div class="mid nxd">${(()=>{const x=new Date(nx.d+'T12:00:00');return L.daysF[x.getDay()]+`<small>${EN?x.getDate()+' '+MON[x.getMonth()]+' '+x.getFullYear():x.getDate()+'. '+(x.getMonth()+1)+'. '+x.getFullYear()}</small><b class="nxt">${esc(nx.t||(nx.aft?L.aft:L.tbc))}</b>`})()}</div></div><div class="info"><span>${esc(nx.v)}</span><a href="program.html">${L.full}</a></div>`;}
 
 if($('arch-rec'))$('arch-rec').textContent=rec;
 

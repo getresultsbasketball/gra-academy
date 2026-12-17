@@ -1,6 +1,7 @@
 
 /* ==== ÚDAJE (zdroj slovakbasket.sk). Po zápase doplň skóre do GAMES. ==== */
 const US='BA Čaňa U16 (GRA)';
+// Odložené (SBA bez termínu, 17.12.2026): 135037 BAM Poprad vonku, 135038 BA Čaňa doma – vrátiť, keď SBA určí nový dátum
 const GAMES=[ // m: id zápasu na slovakbasket.sk, h: doma, us/o: body GRA / súpera, null = nehrané
  {d:'2026-09-27',m:134965,t:'11:00',op:'BKM Bardejov',h:false,us:81,o:35,v:'Športová hala Mier, Bardejov'},
  {d:'2026-10-10',m:134968,t:'13:00',op:'YOUNG ANGELS Košice B',h:false,us:94,o:56,v:'SOŠ priemyselných technológií, Košice-Šaca'},
@@ -11,8 +12,6 @@ const GAMES=[ // m: id zápasu na slovakbasket.sk, h: doma, us/o: body GRA / sú
  {d:'2026-11-20',m:134993,t:'18:30',op:'BA Čaňa',h:false,us:101,o:48,v:'ZŠ Pionierska, Čaňa'},
  {d:'2026-12-11',m:135026,t:'15:45',op:'BKM Lučenec Academy',h:false,us:75,o:64,v:'Športová hala ARENA, Lučenec'},
  {d:'2026-12-12',m:135006,t:'17:00',op:'BKM Bardejov',h:true,us:121,o:24,v:'SOŠ informačných technológií, Ostrovského 2333/1, 040 01 Košice'},
- {d:'2026-12-18',m:135037,t:'17:15',op:'BAM Poprad',h:false,us:null,v:'ZŠ Komenského, Poprad'},
- {d:'2026-12-20',m:135038,t:'12:00',op:'BA Čaňa',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského 2333/1, 040 01 Košice'},
  {d:'2027-01-05',t:'16:30',op:'Tygři Praha',h:false,us:null,v:'Sportovní hala Jeneč, Lidická 210, 252 61 Jeneč',fr:1}, // fr: prípravný zápas
  {d:'2027-01-07',t:'17:30',op:'HB Aritma',h:false,us:null,v:'Hala SK Aritma Praha, Nad Lávkou 672/5a, 160 00 Praha 6 – Vokovice',fr:1},
  {d:'2027-01-16',m:135017,t:'14:00',op:'YOUNG ANGELS Košice B',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského 2333/1, 040 01 Košice'},
