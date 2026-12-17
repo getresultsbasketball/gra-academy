@@ -1,0 +1,413 @@
+<style>
+/* Rozloženie oficiálneho športového webu: lišta výsledkov, hlavička, lepiaca podnavigácia tímu, husté moduly. Ploché, bez fotiek, bez efektov. */
+:root{
+  --black:#000000;
+  --white:#FFFFFF;
+  --gold:#000000; /* zlatú nepoužívame, akcent = čierna na bielej, biela na čiernej */
+  --band:#FFFFFF;
+  --rule:#DCDCDC;
+  --f-head:"Oswald","Arial Narrow",sans-serif;
+  --f-body:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;font-style:normal}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--white);color:var(--black);font:400 15px/1.5 var(--f-body)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;text-transform:uppercase;margin:0;line-height:1.1}
+
+/* 1. Lišta výsledkov */
+.sb{background:var(--black);color:var(--white)}
+.sb .wrap{display:flex;align-items:stretch;gap:0;padding-left:0;padding-right:0;max-width:none}
+.sb .lbl{flex:none;display:flex;flex-direction:column;justify-content:center;padding:0 16px;border-right:1px solid #333;font:700 11px/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase}
+.sb .lbl span{color:var(--gold)}
+.sb .rail{display:flex;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;flex:1;min-width:0}
+.sb .rail::-webkit-scrollbar{display:none}
+.sb .arw{flex:none;width:36px;background:#111;border:0;border-left:1px solid #333;color:var(--white);font:700 18px/1 var(--f-body);cursor:pointer}
+.sb .arw:hover{background:var(--gold);color:var(--black)}
+.ev{flex:none;width:190px;padding:9px 14px;border-right:1px solid #333;font-size:12px;line-height:1.35;white-space:nowrap}
+.ev .dt{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.ev .dt em{font-style:normal;color:var(--gold)}
+.ev .op{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ev .rs{margin-top:3px;font-weight:700}
+.ev .rs.v{color:var(--gold)}
+.ev .lk{margin-top:4px;font-size:11px;color:#BBB}
+.ev.nx{background:#222}
+
+/* 2. Hlavička */
+.top{background:var(--white);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.top .logo{display:flex;align-items:center;gap:12px}
+.top .logo img{height:34px;width:auto;display:block;background:var(--black);padding:6px 8px}
+.top .logo b{font:700 15px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.02em}
+.top .logo small{display:block;font:500 11px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.gnav{display:flex;gap:22px;font:600 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em}
+.soc{display:flex;gap:6px}
+.soc a{display:grid;place-items:center;width:30px;height:30px;background:var(--black)}
+.soc a:hover{background:var(--gold)}
+.soc svg{width:15px;height:15px;fill:var(--white)}
+@media (max-width:820px){.gnav{display:none}}
+
+/* 3. Podnavigácia tímu */
+.unused-sub{background:var(--black);color:var(--white);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--gold)}
+.sub .wrap{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
+.sub .wrap::-webkit-scrollbar{display:none}
+.sub .nm{flex:none;font:700 14px/1 var(--f-head);text-transform:uppercase;letter-spacing:.04em;padding:16px 20px 16px 0;margin-right:8px;border-right:1px solid #333}
+.sub a{flex:none;font:600 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;padding:16px 14px}
+.sub a:hover{text-decoration:none;color:var(--gold)}
+
+/* 4. Titulok stránky */
+.ptitle{border-bottom:1px solid var(--rule)}
+.ptitle .wrap{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
+.ptitle h1{font-size:clamp(30px,4.4vw,46px)}
+.ptitle p{margin:6px 0 0;font-size:14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;padding:12px 18px;background:var(--black);color:var(--white)}
+.btn:hover{background:var(--gold);color:var(--black);text-decoration:none}
+.btn.o{background:var(--white);color:var(--black);border:1px solid var(--black)}
+
+/* Moduly */
+.mod{padding-block:36px;border-bottom:1px solid var(--rule)}
+.mod.band{background:var(--band)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;border-bottom:2px solid var(--black);padding-bottom:8px}
+.mh h2{font-size:24px}
+.mh a{font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em}
+.note{font-size:12px;margin-top:10px}
+
+/* Novinky */
+.stories{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+.feat{background:var(--black);color:var(--white);padding:24px;display:grid;gap:10px;align-content:end;min-height:260px}
+.feat .sc{font:700 clamp(44px,6vw,68px)/1 var(--f-head);color:var(--gold)}
+.meta{font:700 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em}
+.feat .meta{color:var(--gold)}
+.feat h3{font-size:24px}
+.feat p{margin:0;font-size:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:14px 0;border-top:1px solid var(--rule);display:grid;gap:5px}
+.list li:first-child{border-top:0;padding-top:0}
+.list h3{font-size:17px}
+.list p{margin:0;font-size:14px}
+@media (max-width:820px){.stories{grid-template-columns:1fr}}
+
+/* Tabuľky */
+.tbox{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font:700 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px;background:var(--black);color:var(--white);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+
+
+.band td{background:var(--white)}
+td.n,th.n{text-align:right}
+tr.us td{font-weight:700}
+.res{font-weight:700}
+.res.v{color:#000}
+.res .w{display:inline-block;min-width:18px;font-weight:700;color:var(--gold)}
+.res .l{display:inline-block;min-width:18px;font-weight:700}
+tr.nx td{font-weight:700}
+.sched td:nth-child(3){font-weight:600}
+@media (max-width:640px){.sched .hide{display:none}}
+
+/* Súpiska a tím */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two>*{min-width:0}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+td.no{font:700 16px/1 var(--f-head);width:56px}
+
+/* Štatistiky */
+.tabs{display:flex;gap:0;margin-bottom:12px;border:1px solid var(--black);width:max-content;max-width:100%}
+.tabs button{font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;padding:10px 16px;border:0;background:var(--white);color:var(--black);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--black);color:var(--white)}
+
+/* Fotogaléria */
+.gal td a{font-weight:600;border-bottom:1px solid var(--gold)}
+
+/* Kontakt */
+.ct{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ct h3{font:700 11px/1 var(--f-body);letter-spacing:.08em;margin-bottom:8px}
+.ct p{margin:0}
+.ct a{border-bottom:1px solid var(--gold)}
+.ct>*{min-width:0;overflow-wrap:anywhere}
+@media (max-width:820px){.ct{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ct{grid-template-columns:1fr}}
+
+
+/* Hlavička: jedno menu, siete vpravo */
+.hd{background:var(--black);color:var(--white);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--gold)}
+.hd .wrap{display:flex;align-items:center;gap:24px;padding-block:10px}
+.hd .logo{display:flex;align-items:center;gap:12px;flex:none}
+.hd .logo img{height:30px;width:auto;display:block}
+.hd .logo b{font:700 14px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.03em}
+.hd .logo small{display:block;font:500 11px/1.3 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.mnav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.mnav::-webkit-scrollbar{display:none}
+.mnav a{flex:none;font:600 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;padding:12px 10px}
+.mnav a:hover{color:var(--gold);text-decoration:none}
+
+.hd .soc a{background:#000;border:1px solid #444}
+.sb,.hd,.next-m,footer{--gold:#FFFFFF}
+.ev .lk,.vsrow .tm small{color:#AAA}
+@media (max-width:1100px){.hd .wrap{flex-wrap:wrap;gap:6px 16px}.hd .soc{margin-left:auto}.mnav{order:3;flex-basis:100%;justify-content:flex-start}.mnav a{padding:10px 12px 10px 0}}
+
+/* Titulka */
+.home{border-bottom:1px solid var(--rule)}
+.home .wrap{display:grid;grid-template-columns:1fr;gap:24px;padding-block:28px}
+.home .wrap>*{min-width:0}
+.next-m{background:var(--black);color:var(--white);padding:24px;display:grid;gap:18px;align-content:space-between}
+.next-m .meta{color:var(--gold)}
+.vsrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;text-align:center}
+.vsrow .tm{display:grid;gap:10px;justify-items:center}
+.vsrow .tm img{height:46px;width:auto;background:var(--black)}
+.vsrow .tm .ph{height:46px;display:grid;place-items:center;font:700 30px/1 var(--f-head);color:#666}
+.vsrow .tm b{font:700 17px/1.15 var(--f-head);text-transform:uppercase}
+.vsrow .tm small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#BBB}
+.vsrow .mid{font:700 34px/1 var(--f-head)}
+.vsrow .mid small{display:block;font:600 12px/1.4 var(--f-body);letter-spacing:.06em;margin-top:6px;color:var(--gold)}
+.next-m .info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid #333;padding-top:14px;font-size:13px}
+.next-m .info a{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--gold)}
+.side{display:grid;gap:16px;align-content:start}
+.last{border:1px solid var(--black);padding:16px 18px;display:grid;gap:6px}
+.last .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 16px/1.2 var(--f-head);text-transform:uppercase}
+.last .r b{font-size:26px}
+.last .r.us b{color:var(--gold)}
+.mh.sm{margin-bottom:8px}
+.mh.sm h2{font-size:17px}
+.mini td{padding:7px 8px;font-size:13px}
+.mini td:last-child{text-align:right;font-weight:700}
+@media (max-width:860px){.home .wrap{grid-template-columns:1fr}}
+
+/* Novinky v rade */
+.news3{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.news3 li{border:1px solid var(--rule)!important;border-top:3px solid var(--black)!important;padding:16px!important}
+@media (max-width:860px){.news3{grid-template-columns:1fr}}
+
+/* Siete */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stile{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--black)}
+.stile:hover{background:var(--black);color:var(--white);text-decoration:none}
+.stile .ic{display:grid;place-items:center;width:52px;height:52px;background:var(--black);flex:none}
+.stile:hover .ic{background:var(--gold)}
+.stile .ic svg{width:26px;height:26px;fill:var(--white)}
+.stile b{display:block;font:700 18px/1.2 var(--f-head);text-transform:uppercase}
+.stile small{font-size:13px}
+@media (max-width:700px){.sgrid{grid-template-columns:1fr}}
+
+/* Pätička */
+.partners{border-bottom:1px solid var(--rule)}
+.partners .wrap{display:flex;align-items:center;justify-content:center;gap:40px;padding-block:24px}
+.partners img{height:64px;width:auto}
+footer{background:var(--black);color:var(--white);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px}
+footer .lg{display:flex;align-items:center;gap:14px}
+footer img{height:32px;width:auto}
+
+</style>
+
+<div class="sb" aria-label="Výsledky a program">
+  <div class="wrap">
+    <div class="lbl">Kadetky U17<span>2026/27</span></div>
+    <button class="arw" type="button" id="prev" aria-label="Posunúť späť">‹</button>
+    <div class="rail" id="rail"></div>
+    <button class="arw" type="button" id="next" aria-label="Posunúť dopredu">›</button>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/gra.png" alt="GRA"><span><b>Get Results Academy</b><small>Kadetky U17 · Košice</small></span></a>
+    <nav class="mnav" aria-label="Hlavné menu">
+      <a href="#novinky">Novinky</a>
+      <a href="#program">Program</a>
+      <a href="#supiska">Súpiska</a>
+      <a href="#realizacny-tim">Realizačný tím</a>
+      <a href="#statistiky">Štatistiky</a>
+      <a href="#fotogaleria">Fotogaléria</a>
+      <a href="#o-nas">O nás</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="shop" href="https://shop.grbasketball.eu">Shop</a>
+    </nav>
+    <div class="soc"><a href="https://www.instagram.com/getresults.academy/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a><a href="https://www.youtube.com/@gr.basketball" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="home">
+  <div class="wrap">
+    <div class="next-m" id="next-m"></div>
+  </div>
+</section>
+
+<section class="mod" id="novinky">
+    <div class="wrap">
+      <div class="mh"><h2>Novinky</h2><a href="https://www.instagram.com/getresults.academy/">Všetky novinky</a></div>
+      <div>
+        
+        <ul class="list news3">
+          <li><span class="meta">11. 12. 2026 · Výsledok</span><h3>Výhra v Lučenci 75:64</h3><p>Šiesta výhra v sezóne, na palubovke BKM Lučenec Academy.</p></li>
+          <li><span class="meta">23. 11. 2026 · Klub</span><h3>Spustili sme Instagram</h3><p>Pred zápasom gameday, po zápase výsledok. Nájdete nás ako @getresults.academy.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod band" id="program">
+    <div class="wrap">
+      <div class="mh"><h2>Program a výsledky</h2><a href="https://slovakbasket.sk/sk/stats/results-date/11649/kadetky-u17">slovakbasket.sk</a></div>
+      <div class="tbox"><table class="sched"><thead><tr><th>Dátum</th><th>Čas</th><th>Súper</th><th class="hide">Miesto</th><th class="n">Výsledok</th></tr></thead><tbody id="sched"></tbody></table></div>
+      <p class="note">Zdroj: slovakbasket.sk, Kadetky U17, základná časť Východ. Stav k 11. 12. 2026.</p>
+    </div>
+  </section>
+
+  <section class="mod" id="supiska">
+    <div class="wrap">
+      <div class="mh"><h2>Súpiska 2026/27</h2></div>
+      <div class="two">
+        <div class="tbox"><table><thead><tr><th>Č.</th><th>Meno</th></tr></thead><tbody id="ros1"></tbody></table></div>
+        <div class="tbox"><table><thead><tr><th>Č.</th><th>Meno</th></tr></thead><tbody id="ros2"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod band" id="realizacny-tim">
+    <div class="wrap">
+      <div class="mh"><h2>Realizačný tím</h2></div>
+      <div class="tbox"><table><thead><tr><th>Meno</th><th>Funkcia</th></tr></thead><tbody>
+        <tr><td><b>Lukáš Vilkovský</b></td><td>Hlavný tréner</td></tr>
+        <tr><td><b>Ľudovít Pavela</b></td><td>Manažér družstva</td></tr>
+        <tr><td><b>Natália Seňová</b></td><td>Kondičná trénerka</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+
+  <section class="mod" id="statistiky">
+    <div class="wrap">
+      <div class="mh"><h2>Štatistiky</h2><a href="https://slovakbasket.sk/sk/stats/standings/11649/kadetky-u17">slovakbasket.sk</a></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" type="button" id="t-tab" aria-selected="true" data-v="tab">Tabuľka</button>
+        <button role="tab" type="button" id="t-hr" aria-selected="false" data-v="hr">Hráčky</button>
+      </div>
+      <div class="tbox"><table id="stats"></table></div>
+      <p class="note">Hráčske štatistiky sú súčty za sezónu. Zdroj: slovakbasket.sk.</p>
+    </div>
+  </section>
+
+  <section class="mod band" id="fotogaleria">
+    <div class="wrap">
+      <div class="mh"><h2>Fotogaléria</h2><a href="https://www.instagram.com/getresults.academy/">Instagram</a></div>
+      <p style="margin:0">Fotky zo zápasov zverejňujeme na Instagrame <a href="https://www.instagram.com/getresults.academy/" style="font-weight:700;border-bottom:1px solid #000">@getresults.academy</a>.</p>
+    </div>
+  </section>
+
+  <section class="mod" id="o-nas">
+    <div class="wrap">
+      <div class="mh"><h2>O nás</h2></div>
+      <div class="two">
+        <div>
+          <p style="margin:0 0 12px">Get Results Academy je basketbalová akadémia v Košiciach. Máme jeden tím, kadetky U17. Náš cieľ je byť každý deň o 1 % lepšie a sústredíme sa na rozvoj každej hráčky aj celého tímu.</p>
+          <p style="margin:0">Túto sezónu hráme pod Basketbalovou akadémiou Čaňa. V súťaži SBA nás nájdete ako <b>BA Čaňa U16</b>.</p>
+        </div>
+        <div id="archiv">
+          <div class="tbox"><table><thead><tr><th>Archív sezón</th><th>Súťaž</th><th class="n">Bilancia</th><th class="n">Poradie</th></tr></thead><tbody>
+            <tr><td><b>2026/27</b></td><td>Kadetky U17, Východ</td><td class="n" id="arch-rec"></td><td class="n">2. (priebežne)</td></tr>
+          </tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod band" id="kontakt" style="border-bottom:0">
+    <div class="wrap">
+      <div class="mh"><h2>Kontakt</h2></div>
+      <div class="ct">
+        <div><h3>E-mail</h3><p>getresultsbasketball@gmail.com</p></div>
+        <div><h3>Hala</h3><p>SOŠ informačných technológií<br>Ostrovského, Košice<br><a href="https://www.google.com/maps/search/?api=1&amp;query=SO%C5%A0+inform%C4%8Dn%C3%BDch+technol%C3%B3gi%C3%AD+Ostrovsk%C3%A9ho+Ko%C5%A1ice">Mapa</a></p></div>
+        <div><h3>Shop</h3><p><a href="https://shop.grbasketball.eu">shop.grbasketball.eu</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="partners"><div class="wrap"><img src="assets/ba-cana.png" alt="Basketbalová akadémia Čaňa"></div></div>
+<footer>
+  <div class="wrap">
+    <div class="lg"><img src="assets/gr-heart-white.png" alt="GR"><span>© 2026 Get Results Academy · Košice</span></div>
+    <div class="soc">
+      <a href="https://www.instagram.com/getresults.academy/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a href="https://www.youtube.com/@gr.basketball" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==== ÚDAJE (zdroj slovakbasket.sk). Po zápase doplň skóre do GAMES. ==== */
+const US='BA Čaňa U16 (GRA)';
+const GAMES=[ // h: doma, us/o: body GRA / súpera, null = nehrané
+ {d:'2026-09-27',t:'11:00',op:'BKM Bardejov',h:false,us:81,o:35,v:'Športová hala Mier, Bardejov'},
+ {d:'2026-10-10',t:'13:00',op:'YOUNG ANGELS Košice B',h:false,us:94,o:56,v:'SOŠ priemyselných technológií, Košice-Šaca'},
+ {d:'2026-10-11',t:'12:15',op:'YOUNG ANGELS Košice A',h:false,us:68,o:81,v:'SOŠ priemyselných technológií, Košice-Šaca'},
+ {d:'2026-10-24',t:'12:30',op:'BKM Lučenec Academy',h:true,us:128,o:39,v:'SOŠ informačných technológií, Ostrovského, Košice'},
+ {d:'2026-11-14',t:'14:00',op:'MBK Ružomberok',h:false,us:65,o:68,v:'Športová hala Koniareň, Ružomberok'},
+ {d:'2026-11-15',t:'13:00',op:'BAM Poprad',h:true,us:71,o:55,v:'SOŠ informačných technológií, Ostrovského, Košice'},
+ {d:'2026-11-20',t:'18:30',op:'BA Čaňa',h:false,us:101,o:48,v:'ZŠ Pionierska, Čaňa'},
+ {d:'2026-12-11',t:'15:45',op:'BKM Lučenec Academy',h:false,us:75,o:64,v:'Športová hala ARENA, Lučenec'},
+ {d:'2026-12-12',t:'17:00',op:'BKM Bardejov',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského, Košice'},
+ {d:'2026-12-18',t:'17:15',op:'BAM Poprad',h:false,us:null,v:'ZŠ Komenského, Poprad'},
+ {d:'2026-12-20',t:'12:00',op:'BA Čaňa',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského, Košice'},
+ {d:'2027-01-16',t:'14:00',op:'YOUNG ANGELS Košice B',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského, Košice'},
+ {d:'2027-01-30',t:'',op:'MBK Ružomberok',h:true,us:null,v:'Upresníme'},
+ {d:'2027-02-14',t:'12:00',op:'YOUNG ANGELS Košice A',h:true,us:null,v:'SOŠ informačných technológií, Ostrovského, Košice'}
+];
+const TABLE=[ // tím, Z, V, P, skóre, body
+ ['MBK Ružomberok',8,8,0,'732:309',16],[US,8,6,2,'683:446',14],['YOUNG ANGELS Košice A',7,6,1,'521:384',13],
+ ['YOUNG ANGELS Košice B',8,5,3,'459:435',13],['BAM Poprad',7,3,4,'414:404',10],['BKM Bardejov',7,2,5,'311:479',9],
+ ['BA Čaňa',8,1,7,'337:615',9],['BKM Lučenec Academy',9,0,9,'396:781',9]];
+const PLAYERS=[ // č., meno, minúty, body, doskoky, asistencie, zisky, 2B, 3B, TH
+ [3,'Emma Hiščáková',181,119,12,27,27,'36/83','9/35','20/26'],[15,'Rebeka Jurčová',175,117,96,16,42,'38/82','2/6','35/54'],
+ [13,'Vanesa Šimčová',174,78,67,6,25,'28/69','4/13','10/22'],[1,'Vira Bokhonko',147,74,14,13,26,'20/53','9/25','7/16'],
+ [33,'Sára Saloková',125,68,13,16,23,'25/63','4/18','6/8'],[16,'Naďa Staníková',149,43,18,9,11,'14/43','2/6','9/14'],
+ [6,'Anna Pavelová',92,37,22,2,16,'4/13','9/21','2/2'],[43,'Stella Mária Grohoľová',115,36,18,6,16,'16/31','0/2','4/8'],
+ [2,'Eva Müllerová',66,16,16,1,8,'5/14','2/8','0/0'],[67,'Nela Čulková',65,10,8,1,6,'2/15','0/4','6/14'],
+ [8,'Lara Sophia Dušová',50,5,7,1,3,'2/14','0/1','1/5'],[27,'Hana Hatalová',45,5,2,2,2,'2/17','0/0','1/2'],
+ [11,'Ema Čechová',16,0,2,0,1,'0/0','0/0','0/0'],[4,'Sofiia Bokhonko',0,0,0,0,0,'0/0','0/0','0/0']];
+
+/* ==== vykreslenie ==== */
+const DAYS=['Ne','Po','Ut','St','Št','Pi','So'];
+const dt=s=>{const x=new Date(s+'T12:00:00');return DAYS[x.getDay()]+' '+x.getDate()+'. '+(x.getMonth()+1)+'.'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=GAMES.filter(g=>g.us!==null),w=pl.filter(g=>g.us>g.o).length,rec=w+'-'+(pl.length-w),nx=GAMES.find(g=>g.us===null);
+const vs=g=>(g.h?'vs ':'@ ')+esc(g.op);
+
+// lišta: všetky zápasy v jednom riadku, odrolovaná na najbližší zápas
+const rail=document.getElementById('rail');
+rail.innerHTML=GAMES.map(g=>{const p=g.us!==null,win=p&&g.us>g.o;
+  return `<div class="ev${g===nx?' nx':''}"${g===nx?' id="ev-nx"':''}><div class="dt"><span>${dt(g.d)}</span><em>${p?'Koniec':(g===nx?'Ďalší':esc(g.t||'—'))}</em></div><div class="op">${vs(g)}</div><div class="rs${win?' v':''}">${p?(win?'V':'P')+' '+g.us+' – '+g.o:(g.t?g.t:'čas upresníme')}</div><div class="lk">${g.h?'Doma':'Vonku'}</div></div>`}).join('');
+const n=document.getElementById('ev-nx');if(n)rail.scrollLeft=Math.max(0,n.offsetLeft-rail.offsetLeft-190*3);
+document.getElementById('prev').onclick=()=>rail.scrollBy({left:-380});
+document.getElementById('next').onclick=()=>rail.scrollBy({left:380});
+
+document.getElementById('arch-rec').textContent=rec;
+
+document.getElementById('sched').innerHTML=GAMES.map(g=>{const p=g.us!==null,win=p&&g.us>g.o;
+  return `<tr${g===nx?' class="nx"':''}><td>${dt(g.d)} ${g.d.slice(0,4)}</td><td>${esc(g.t||'—')}</td><td>${vs(g)}</td><td class="hide">${esc(g.v)}</td><td class="n res">${p?`<span class="${win?'w':'l'}">${win?'V':'P'}</span> ${g.us} – ${g.o}`:(g===nx?'Ďalší zápas':'')}</td></tr>`}).join('');
+
+const ros=[...PLAYERS].sort((a,b)=>a[0]-b[0]),half=Math.ceil(ros.length/2);
+const rr=p=>`<tr><td class="no">${p[0]}</td><td>${esc(p[1])}</td></tr>`;
+document.getElementById('ros1').innerHTML=ros.slice(0,half).map(rr).join('');
+document.getElementById('ros2').innerHTML=ros.slice(half).map(rr).join('');
+
+const st=document.getElementById('stats');
+function show(v){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+  st.innerHTML=v==='tab'
+   ?'<thead><tr><th>#</th><th>Tím</th><th class="n">Z</th><th class="n">V</th><th class="n">P</th><th class="n">Skóre</th><th class="n">Body</th></tr></thead><tbody>'+TABLE.map((r,i)=>`<tr${r[0]===US?' class="us"':''}><td>${i+1}</td><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td></tr>`).join('')+'</tbody>'
+   :'<thead><tr><th>Č.</th><th>Hráčka</th><th class="n">Min</th><th class="n">Body</th><th class="n">Doskoky</th><th class="n">Asistencie</th><th class="n">Zisky</th><th class="n">Za 2</th><th class="n">Za 3</th><th class="n">TH</th></tr></thead><tbody>'+PLAYERS.map(p=>`<tr><td>${p[0]}</td><td>${esc(p[1])}</td>${p.slice(2).map(x=>`<td class="n">${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));show('tab');
+
+// titulka: aktuálny zápas, posledný výsledok, mini tabuľka
+const last=pl[pl.length-1];
+if(nx){const me=`<div class="tm"><img src="assets/gra.png" alt="GRA"><b>${esc(US)}</b><small>${nx.h?'Domáci':'Hostia'}</small></div>`,
+  op=`<div class="tm"><div class="ph"></div><b>${esc(nx.op)}</b><small>${nx.h?'Hostia':'Domáci'}</small></div>`;
+  document.getElementById('next-m').innerHTML=`<span class="meta">Aktuálny zápas · Kadetky U17, základná časť</span><div class="vsrow">${nx.h?me+'<div class="mid">VS</div>'+op:op+'<div class="mid">VS</div>'+me}</div><div class="vsrow" style="grid-template-columns:1fr"><div class="mid">${dt(nx.d)}<small>${esc(nx.t||'čas upresníme')}</small></div></div><div class="info"><span>${esc(nx.v)}</span><a href="https://slovakbasket.sk/sk/stats/results-date/11649/kadetky-u17">Detail zápasu</a></div>`;}
+</script>
