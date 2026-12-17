@@ -92,7 +92,7 @@ const pl=GAMES.filter(g=>g.us!==null),w=pl.filter(g=>g.us>g.o).length,rec=w+'-'+
 const LOGOS=[['BKM Bardejov','bbj'],['YOUNG ANGELS','yke'],['BAM Poprad','app'],['BA Čaňa','can'],['BKM Lučenec','luc'],['MBK Ružomberok','mrk'],['HB ','hba']];
 const lg=(n,c)=>{const m=LOGOS.find(([k])=>n.startsWith(k));return m?`<img class="tl${c?' '+c:''}" src="${BASE}assets/teams/${m[1]}.png" alt="" width="40" height="40" loading="lazy">`:`<span class="tl tli${c?' '+c:''}" aria-hidden="true">${esc(n.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`};
 const vs=g=>esc(g.op);
-const mu=g=>g.m?`https://slovakbasket.sk/sk/stats/matches/11649/kadetky-u17/match/${g.m}/${g.us!==null?'stats':'preview'}`:'';
+const mu=g=>g.m?`https://slovakbasket.sk/sk/stats/matches/11649/kadetky-u17/match/${g.m}/${g.us!==null?'overview':'preview'}`:'';
 const isLive=g=>{if(!g.t||g.us!==null||!g.m)return false;const s=new Date(g.d+'T'+g.t+':00'),n=new Date();return n>=s&&n-s<150*60000};
 const wl=g=>g.us>g.o?`<span class="w">${L.W}</span>`:`<span class="l">${L.P}</span>`;
 
@@ -101,7 +101,7 @@ const rail=$('rail');
 if(rail){
   rail.innerHTML=GAMES.map(g=>{const p=g.us!==null;
     const u=mu(g),tg=u?'a':'div';
-    const lv=isLive(g),lu=lv?u.replace(/preview$/,'stats'):u;
+    const lv=isLive(g),lu=lv?u.replace(/preview$/,'overview'):u;
     return `<${tg} class="ev${g===nx?' nx':''}${lv?' live':''}"${u?` href="${lu}" target="_blank" rel="noopener" title="${lv?L.liveT:(g.us!==null?L.st:L.pv)}"`:''}${g===nx?' id="ev-nx"':''}><div class="dt"><span>${dt(g.d)}</span><em>${lv?`<b class="lvb">${L.live}</b>`:(p?L.end:(g===nx?L.next:esc(g.t||(g.aft?L.aft:'—'))))}</em></div><div class="op">${lg(g.op)}<span>${vs(g)}</span></div><div class="rs">${p?wl(g)+' '+g.us+' – '+g.o:(lv?(g.live||L.liveT):(g.t?g.t:(g.aft?L.aft:L.tbc)))}</div><div class="lk">${g.fr?L.fr+' · ':''}${g.h?L.home:L.away}${u&&g.us!==null?' · '+L.st:''}</div></${tg}>`}).join('');
   const n=$('ev-nx');if(n)rail.scrollLeft=Math.max(0,n.offsetLeft-rail.offsetLeft-190*2);
   const step=()=>{const W=rail.querySelector('.ev').offsetWidth;
