@@ -50,6 +50,7 @@ const STAFF=[ // id, meno, funkcia SK, funkcia EN, bio SK, bio EN. Fotka: assets
  ['michiels','Joerik Michiels','Mentor a skills tréner','Mentor and skills coach','',''],
  ['pavela','Ľudovít Pavela','Manažér družstva a asistent trénera','Team manager and assistant coach','',''],
  ['senova','Natália Seňová','Kondičná trénerka','Strength and conditioning coach','',''],
+ ['misko','Rastislav Miško','Atletický tréner','Athletics coach','',''],
  ['trebunak','Mojmír Trebuňák','Mentálny kouč','Mental coach','',''],
  ['karasek','MUDr. Michal Karásek, PhD., MBA','Športové prehliadky, športová medicína','Sports medical check-ups, sports medicine','',''],
  ['zidovova','Beáta Židovová','Zdravotníčka','Team medic','','']
