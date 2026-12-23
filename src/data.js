@@ -64,21 +64,21 @@ const STAFF=[ // id, meno, funkcia SK, funkcia EN, bio SK, bio EN. Fotka: assets
 ];
 const PHOTOS=[]; // id členov, ktorí už majú fotku v assets/staff/
 
-// HRÁČKY: pozícia, výška (cm), váha (kg). Prázdne = doplníme. Pozície: 'R' rozohrávačka, 'K' krídlo, 'P' pivotka (napr. 'R/K')
+// HRÁČKY: pozícia (skratky ako píše Lukas: PG, SG, SF, PF, C; viac pozícií cez lomku, napr. 'PF/C'), výška (cm). Prázdne = doplníme.
 const BIO={
  1:{pos:'',h:'',w:''},
  2:{pos:'',h:'',w:''},
- 3:{pos:'R',h:'',w:''},
+ 3:{pos:'PG',h:'',w:''},
  4:{pos:'',h:'',w:''},
  6:{pos:'',h:'',w:''},
  8:{pos:'',h:'',w:''},
  11:{pos:'',h:'',w:''},
- 13:{pos:'',h:'',w:''},
+ 13:{pos:'C',h:'',w:''},
  15:{pos:'',h:'',w:''},
  16:{pos:'',h:'',w:''},
  27:{pos:'',h:'',w:''},
  33:{pos:'',h:'',w:''},
  43:{pos:'',h:'',w:''},
- 67:{pos:'',h:'',w:''},
- timockova:{pos:'R',h:''}
+ 67:{pos:'PF/C',h:'',w:''},
+ timockova:{pos:'PG',h:''}
 };

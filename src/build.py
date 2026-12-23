@@ -121,9 +121,9 @@ if($('arch-rec'))$('arch-rec').textContent=rec;
 if($('sched'))$('sched').innerHTML=GAMES.map(g=>{const p=g.us!==null;
   return `<tr${g===nx?' class="nx"':''}><td>${dt(g.d)} ${g.d.slice(0,4)}</td><td>${esc(g.t||(g.aft?L.aft:'—'))}</td><td><span class="tmc">${lg(g.op)}${vs(g)}<small class="ha">${g.fr?L.fr+' | ':''}${g.h?L.home:L.away}</small></span></td><td class="hide">${esc(g.v)}</td><td class="n res">${p?wl(g)+` ${g.us} – ${g.o}`:(g===nx?L.nextg:'')}${p&&g.m?`<a class="bx" href="${mu(g)}" target="_blank" rel="noopener">${L.st}</a>`:''}</td></tr>`}).join('');
 
-const POS=EN?{R:'Guard',K:'Forward',P:'Center'}:{R:'Rozohrávačka',K:'Krídlo',P:'Pivotka'};
+const POS={};
 const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd">–</span>';
-  return{pos:b.pos?b.pos.split('/').map(x=>POS[x]||x).join(' / '):e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
+  return{pos:b.pos?b.pos:e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
 
 if($('ros1')){const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
   const ros=[...PLAYERS.map(p=>({no:p[0],name:p[1],id:p[0]})),...nw].sort((a,b)=>(a.no||999)-(b.no||999));

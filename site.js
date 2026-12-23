@@ -64,23 +64,23 @@ const STAFF=[ // id, meno, funkcia SK, funkcia EN, bio SK, bio EN. Fotka: assets
 ];
 const PHOTOS=[]; // id členov, ktorí už majú fotku v assets/staff/
 
-// HRÁČKY: pozícia, výška (cm), váha (kg). Prázdne = doplníme. Pozície: 'R' rozohrávačka, 'K' krídlo, 'P' pivotka (napr. 'R/K')
+// HRÁČKY: pozícia (skratky ako píše Lukas: PG, SG, SF, PF, C; viac pozícií cez lomku, napr. 'PF/C'), výška (cm). Prázdne = doplníme.
 const BIO={
  1:{pos:'',h:'',w:''},
  2:{pos:'',h:'',w:''},
- 3:{pos:'R',h:'',w:''},
+ 3:{pos:'PG',h:'',w:''},
  4:{pos:'',h:'',w:''},
  6:{pos:'',h:'',w:''},
  8:{pos:'',h:'',w:''},
  11:{pos:'',h:'',w:''},
- 13:{pos:'',h:'',w:''},
+ 13:{pos:'C',h:'',w:''},
  15:{pos:'',h:'',w:''},
  16:{pos:'',h:'',w:''},
  27:{pos:'',h:'',w:''},
  33:{pos:'',h:'',w:''},
  43:{pos:'',h:'',w:''},
- 67:{pos:'',h:'',w:''},
- timockova:{pos:'R',h:''}
+ 67:{pos:'PF/C',h:'',w:''},
+ timockova:{pos:'PG',h:''}
 };
 
 /* ==== vykreslenie (každá stránka si vezme len to, čo na nej je) ==== */
@@ -127,9 +127,9 @@ if($('arch-rec'))$('arch-rec').textContent=rec;
 if($('sched'))$('sched').innerHTML=GAMES.map(g=>{const p=g.us!==null;
   return `<tr${g===nx?' class="nx"':''}><td>${dt(g.d)} ${g.d.slice(0,4)}</td><td>${esc(g.t||(g.aft?L.aft:'—'))}</td><td><span class="tmc">${lg(g.op)}${vs(g)}<small class="ha">${g.fr?L.fr+' | ':''}${g.h?L.home:L.away}</small></span></td><td class="hide">${esc(g.v)}</td><td class="n res">${p?wl(g)+` ${g.us} – ${g.o}`:(g===nx?L.nextg:'')}${p&&g.m?`<a class="bx" href="${mu(g)}" target="_blank" rel="noopener">${L.st}</a>`:''}</td></tr>`}).join('');
 
-const POS=EN?{R:'Guard',K:'Forward',P:'Center'}:{R:'Rozohrávačka',K:'Krídlo',P:'Pivotka'};
+const POS={};
 const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd">–</span>';
-  return{pos:b.pos?b.pos.split('/').map(x=>POS[x]||x).join(' / '):e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
+  return{pos:b.pos?b.pos:e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
 
 if($('ros1')){const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
   const ros=[...PLAYERS.map(p=>({no:p[0],name:p[1],id:p[0]})),...nw].sort((a,b)=>(a.no||999)-(b.no||999));
