@@ -125,10 +125,9 @@ const POS=EN?{R:'Guard',K:'Forward',P:'Center'}:{R:'Rozohrávačka',K:'Krídlo',
 const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd">–</span>';
   return{pos:b.pos?b.pos.split('/').map(x=>POS[x]||x).join(' / '):e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
 
-if($('ros1')){const ros=[...PLAYERS].sort((a,b)=>a[0]-b[0]);
-  $('ros1').innerHTML=ros.map(p=>{const b=bio(p[0]);return `<tr><td class="no">#${p[0]}</td><td><a class="pn" href="hracka.html#${p[0]}">${esc(p[1])}</a></td><td>${b.pos}</td><td class="n">${b.h}</td></tr>`}).join('');
-  const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
-  $('ros1').innerHTML+=nw.map(x=>{const b=bio(x.id);return `<tr><td class="no">${x.no?'#'+x.no:'<span class="tbd">–</span>'}</td><td><a class="pn" href="hracka.html#${x.id}">${esc(x.name)}</a></td><td>${b.pos}</td><td class="n">${b.h}</td></tr>`}).join('');}
+if($('ros1')){const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
+  const ros=[...PLAYERS.map(p=>({no:p[0],name:p[1],id:p[0]})),...nw].sort((a,b)=>(a.no||999)-(b.no||999));
+  $('ros1').innerHTML=ros.map(x=>{const b=bio(x.id);return `<tr><td class="no">${x.no?'#'+x.no:'<span class="tbd">–</span>'}</td><td><a class="pn" href="hracka.html#${x.id}">${esc(x.name)}</a></td><td>${b.pos}</td><td class="n">${b.h}</td></tr>`}).join('');}
 
 // tabuľka hráčok: zoradenie kliknutím na hlavičku stĺpca
 const spl=x=>x.split('/').map(Number);

@@ -34,7 +34,7 @@ const PLAYERS=[ // č., meno, minúty, body, doskoky, asistencie, zisky, 2B, 3B,
 // NOVÉ HRÁČKY bez štatistík za GRA (ešte nehrali za nás). id = odkaz hracka.html#id, no = číslo dresu ('' = doplníme)
 // prev: štatistiky z predchádzajúceho klubu v tejto sezóne (súčty zo slovakbasket.sk): súťaž, Z, body, doskoky, asist., zisky, 2B, 3B, TH
 const NEWP=[
- {id:'timockova',no:'',name:'Ella Timočková',from:'BAM Poprad',sba:'https://slovakbasket.sk/sk/players/detail/465585/timockova-ella',
+ {id:'timockova',no:9,name:'Ella Timočková',from:'BAM Poprad',sba:'https://slovakbasket.sk/sk/players/detail/465585/timockova-ella',
   prev:[['Kadetky U17','Cadets U17',9,133,35,23,34,'51/111','2/22','25/42'],['Staršie žiačky U15','Girls U15',6,85,17,7,9,'24/55','6/20','19/30']]}
 ];
 
