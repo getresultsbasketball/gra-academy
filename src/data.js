@@ -68,7 +68,7 @@ const PHOTOS=[]; // id členov, ktorí už majú fotku v assets/staff/
 const BIO={
  1:{pos:'',h:'',w:''},
  2:{pos:'',h:'',w:''},
- 3:{pos:'',h:'',w:''},
+ 3:{pos:'R',h:'',w:''},
  4:{pos:'',h:'',w:''},
  6:{pos:'',h:'',w:''},
  8:{pos:'',h:'',w:''},
@@ -80,5 +80,5 @@ const BIO={
  33:{pos:'',h:'',w:''},
  43:{pos:'',h:'',w:''},
  67:{pos:'',h:'',w:''},
- timockova:{pos:'',h:''}
+ timockova:{pos:'R',h:''}
 };
