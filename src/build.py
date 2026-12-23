@@ -80,9 +80,9 @@ RENDER = r'''
 /* ==== vykreslenie (každá stránka si vezme len to, čo na nej je) ==== */
 const $=id=>document.getElementById(id);
 const EN=document.documentElement.lang==='en',BASE=EN?'../':'';
-const L=EN?{days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],daysF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],end:'Final',next:'Next',tbc:'time TBC',home:'Home',away:'Away',homeT:'Home',awayT:'Away',nextm:'Next game | Girls U17, regular season',full:'Full schedule',nextg:'Next game',aft:'afternoon',fr:'Friendly',nextfr:'Next game | Friendly',pos:'Position',ht:'Height',wt:'Weight',tbd:'Position and height coming soon.',soon:'Bio coming soon.',staffBack:'Back to coaching staff',season:'Season 2026/27 totals',roster:'Back to roster',bioNone:'Player not found.',bioNote:'Season totals from slovakbasket.sk. More about the player coming soon.',st:'Overview',pv:'Preview',live:'LIVE',liveT:'Live on slovakbasket.sk',close:'Close',W:'W',P:'L',
+const L=EN?{days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],daysF:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],end:'Final',next:'Next',tbc:'time TBC',home:'Home',away:'Away',homeT:'Home',awayT:'Away',nextm:'Next game | Girls U17, regular season',full:'Full schedule',nextg:'Next game',aft:'afternoon',fr:'Friendly',nextfr:'Next game | Friendly',pos:'Position',ht:'Height',wt:'Weight',tbd:'Position and height coming soon.',soon:'Bio coming soon.',staffBack:'Back to coaching staff',season:'Season 2026/27 totals',roster:'Back to roster',bioNone:'Player not found.',bioNote:'Season totals from slovakbasket.sk. More about the player coming soon.',newF:'Joined GRA from',prevS:'Season 2026/27 at',prevN:'Totals from slovakbasket.sk, for her previous club. Her GRA stats will appear after her first game for us.',sbaP:'Profile on slovakbasket.sk',gp:'Games',st:'Overview',pv:'Preview',live:'LIVE',liveT:'Live on slovakbasket.sk',close:'Close',W:'W',P:'L',
   tab:['#','Team','GP','W','L','Score','Pts'],pl:['#','Player','Min','Pts','Reb','Ast','Stl','2PT','3PT','FG','FT']}
- :{days:['Ne','Po','Ut','St','Št','Pi','So'],daysF:['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],end:'Koniec',next:'Ďalší',tbc:'čas upresníme',home:'Doma',away:'Vonku',homeT:'Domáci',awayT:'Hostia',nextm:'Najbližší zápas | Kadetky U17, základná časť',full:'Celý program',nextg:'Ďalší zápas',aft:'poobede',fr:'Prípravný',nextfr:'Najbližší zápas | Prípravný zápas',pos:'Pozícia',ht:'Výška',wt:'Váha',tbd:'Pozíciu a výšku doplníme.',soon:'Bio pripravujeme.',staffBack:'Späť na realizačný tím',season:'Sezóna 2026/27 spolu',roster:'Späť na súpisku',bioNone:'Hráčku sme nenašli.',bioNote:'Súčty za sezónu zo slovakbasket.sk. Viac o hráčke pripravujeme.',st:'Prehľad',pv:'Pred zápasom',live:'LIVE',liveT:'Naživo na slovakbasket.sk',close:'Zavrieť',W:'V',P:'P',
+ :{days:['Ne','Po','Ut','St','Št','Pi','So'],daysF:['Nedeľa','Pondelok','Utorok','Streda','Štvrtok','Piatok','Sobota'],end:'Koniec',next:'Ďalší',tbc:'čas upresníme',home:'Doma',away:'Vonku',homeT:'Domáci',awayT:'Hostia',nextm:'Najbližší zápas | Kadetky U17, základná časť',full:'Celý program',nextg:'Ďalší zápas',aft:'poobede',fr:'Prípravný',nextfr:'Najbližší zápas | Prípravný zápas',pos:'Pozícia',ht:'Výška',wt:'Váha',tbd:'Pozíciu a výšku doplníme.',soon:'Bio pripravujeme.',staffBack:'Späť na realizačný tím',season:'Sezóna 2026/27 spolu',roster:'Späť na súpisku',bioNone:'Hráčku sme nenašli.',bioNote:'Súčty za sezónu zo slovakbasket.sk. Viac o hráčke pripravujeme.',newF:'Do GRA prišla z',prevS:'Sezóna 2026/27 v',prevN:'Súčty zo slovakbasket.sk za jej predchádzajúci klub. Štatistiky za GRA pribudnú po jej prvom zápase za nás.',sbaP:'Profil na slovakbasket.sk',gp:'Zápasy',st:'Prehľad',pv:'Pred zápasom',live:'LIVE',liveT:'Naživo na slovakbasket.sk',close:'Zavrieť',W:'V',P:'P',
   tab:['#','Tím','Z','V','P','Skóre','Body'],pl:['#','Hráčka','Min','Body','Doskoky','Asistencie','Zisky','Za 2 b.','Za 3 b.','Streľba spolu','Trestné hody']};
 const DAYS=L.days;
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -126,7 +126,9 @@ const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd
   return{pos:b.pos?b.pos.split('/').map(x=>POS[x]||x).join(' / '):e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
 
 if($('ros1')){const ros=[...PLAYERS].sort((a,b)=>a[0]-b[0]);
-  $('ros1').innerHTML=ros.map(p=>{const b=bio(p[0]);return `<tr><td class="no">#${p[0]}</td><td><a class="pn" href="hracka.html#${p[0]}">${esc(p[1])}</a></td><td>${b.pos}</td><td class="n">${b.h}</td></tr>`}).join('');}
+  $('ros1').innerHTML=ros.map(p=>{const b=bio(p[0]);return `<tr><td class="no">#${p[0]}</td><td><a class="pn" href="hracka.html#${p[0]}">${esc(p[1])}</a></td><td>${b.pos}</td><td class="n">${b.h}</td></tr>`}).join('');
+  const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
+  $('ros1').innerHTML+=nw.map(x=>{const b=bio(x.id);return `<tr><td class="no">${x.no?'#'+x.no:'<span class="tbd">–</span>'}</td><td><a class="pn" href="hracka.html#${x.id}">${esc(x.name)}</a></td><td>${b.pos}</td><td class="n">${b.h}</td></tr>`}).join('');}
 
 // tabuľka hráčok: zoradenie kliknutím na hlavičku stĺpca
 const spl=x=>x.split('/').map(Number);
@@ -186,6 +188,14 @@ if(newsEl){renderNews();addEventListener('hashchange',()=>{renderNews();scrollTo
 // profil hráčky: hracka.html#číslo
 function renderBio(){const el=$('bio');if(!el)return;const n=+location.hash.slice(1),p=PLAYERS.find(x=>x[0]===n);
   const h=document.querySelector('.page-h h1');
+  const np=!p&&typeof NEWP!=='undefined'&&NEWP.find(x=>x.id===location.hash.slice(1));
+  if(np){if(h)h.innerHTML=(np.no?`<span class="bno">#${np.no}</span>`:'')+esc(np.name);document.title=np.name+' | Get Results Academy';
+    const bb=bio(np.id),t=(v,k)=>`<div><b>${v}</b><span>${k}</span></div>`,pct=s=>{const[m,a]=s.split('/').map(Number);return a?Math.round(m/a*100)+' %':'–'};
+    el.innerHTML=`<p class="lead">${L.newF} ${esc(np.from)}.</p><div class="tiles bio">${t(bb.pos,L.pos)}${t(bb.h,L.ht)}</div>${bb.has?'':`<p class="note" style="margin:-6px 0 26px">${L.tbd}</p>`}
+    <div class="mh keep"><h2>${L.prevS} ${esc(np.from)}</h2></div>`+np.prev.map(r=>`<h3 class="meta" style="margin:18px 0 10px">${esc(EN?r[1]:r[0])}</h3>
+    <div class="tiles">${t(r[2],L.gp)}${t(r[3],L.pl[3])}${t(r[4],L.pl[4])}${t(r[5],L.pl[5])}${t(r[6],L.pl[6])}</div>
+    <div class="tiles">${t(pct(r[7]),L.pl[7]+' | '+r[7])}${t(pct(r[8]),L.pl[8]+' | '+r[8])}${t(pct(r[9]),L.pl[10]+' | '+r[9])}</div>`).join('')+
+    `<p class="note">${L.prevN} <a class="pn" href="${np.sba}" target="_blank" rel="noopener">${L.sbaP}</a></p><p><a class="btn" href="supiska.html">${L.roster}</a></p>`;return;}
   if(!p){el.innerHTML=`<p>${L.bioNone} <a class="pn" href="supiska.html">${L.roster}</a></p>`;return;}
   if(h)h.innerHTML=`<span class="bno">#${p[0]}</span>${esc(p[1])}`;document.title=p[1]+' | Get Results Academy';
   const sp=x=>x.split('/').map(Number),pct=([m,a])=>a?Math.round(m/a*100)+' %':'–';

@@ -31,10 +31,18 @@ const PLAYERS=[ // č., meno, minúty, body, doskoky, asistencie, zisky, 2B, 3B,
  [8,'Lara Sophia Dušová',75,17,9,3,5,'8/26','0/2','1/7',5,4,1,4,6,4,0.63],[27,'Hana Hatalová',64,11,10,5,8,'5/25','0/0','1/2',7,3,0,15,6,2,-0.33],
  [11,'Ema Čechová',47,0,3,2,3,'0/5','0/1','0/2',1,2,0,7,5,1,-1.75],[4,'Sofiia Bokhonko',7,0,3,0,0,'0/3','0/0','0/2',2,1,0,3,1,2,-5.0]];
 
+// NOVÉ HRÁČKY bez štatistík za GRA (ešte nehrali za nás). id = odkaz hracka.html#id, no = číslo dresu ('' = doplníme)
+// prev: štatistiky z predchádzajúceho klubu v tejto sezóne (súčty zo slovakbasket.sk): súťaž, Z, body, doskoky, asist., zisky, 2B, 3B, TH
+const NEWP=[
+ {id:'timockova',no:'',name:'Ella Timočková',from:'BAM Poprad',sba:'https://slovakbasket.sk/sk/players/detail/465585/timockova-ella',
+  prev:[['Kadetky U17','Cadets U17',9,133,35,23,34,'51/111','2/22','25/42'],['Staršie žiačky U15','Girls U15',6,85,17,7,9,'24/55','6/20','19/30']]}
+];
 
 // NOVINKY: najnovšia hore. Novú novinku pridaj ako prvý riadok.
 // NEWS: en:{tag,t,p} = anglická verzia (nepovinná)
 const NEWS=[
+ {d:'2026-12-23',tag:'Klub',t:'Vitaj, Ella Timočková',p:'K tímu sa pridala Ella Timočková, ktorá prichádza z BAM Poprad.',
+  en:{tag:'Club',t:'Welcome, Ella Timočková',p:'Ella Timočková has joined the team from BAM Poprad.'}},
  {d:'2026-12-12',tag:'Výsledok',t:'Výhra nad Bardejovom 121:24',p:'Siedma výhra v sezóne, doma na Ostrovského proti BKM Bardejov.',
   en:{tag:'Result',t:'Win over Bardejov 121:24',p:'Our seventh win of the season, at home against BKM Bardejov.'}},
  {d:'2026-12-11',tag:'Výsledok',t:'Výhra v Lučenci 75:64',p:'Šiesta výhra v sezóne, na palubovke BKM Lučenec Academy.',
@@ -71,5 +79,6 @@ const BIO={
  27:{pos:'',h:'',w:''},
  33:{pos:'',h:'',w:''},
  43:{pos:'',h:'',w:''},
- 67:{pos:'',h:'',w:''}
+ 67:{pos:'',h:'',w:''},
+ timockova:{pos:'',h:''}
 };
