@@ -66,18 +66,18 @@ const PHOTOS=[]; // id členov, ktorí už majú fotku v assets/staff/
 
 // HRÁČKY: pozícia (skratky ako píše Lukas: PG, SG, SF, PF, C; viac pozícií cez lomku, napr. 'PF/C'), výška (cm). Prázdne = doplníme.
 const BIO={
- 1:{pos:'',h:'',w:''},
+ 1:{pos:'SG',h:'',w:''},
  2:{pos:'SF/PF',h:'',w:''},
  3:{pos:'PG',h:'',w:''},
- 4:{pos:'',h:'',w:''},
+ 4:{pos:'SG',h:'',w:''},
  6:{pos:'SG/SF',h:'',w:''},
  8:{pos:'SF',h:'',w:''},
  11:{pos:'PG',h:'',w:''},
  13:{pos:'C',h:'',w:''},
  15:{pos:'PF',h:'',w:''},
- 16:{pos:'',h:'',w:''},
+ 16:{pos:'SG/SF',h:'',w:''},
  27:{pos:'SG/SF',h:'',w:''},
- 33:{pos:'',h:'',w:''},
+ 33:{pos:'PG/SG',h:'',w:''},
  43:{pos:'SG/SF',h:'',w:''},
  67:{pos:'PF/C',h:'',w:''},
  timockova:{pos:'PG',h:''}
