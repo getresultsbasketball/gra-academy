@@ -66,20 +66,20 @@ const PHOTOS=[]; // id členov, ktorí už majú fotku v assets/staff/
 
 // HRÁČKY: pozícia (skratky ako píše Lukas: PG, SG, SF, PF, C; viac pozícií cez lomku, napr. 'PF/C'), výška (cm). Prázdne = doplníme.
 const BIO={
- 1:{pos:'SG',h:'',w:''},
- 2:{pos:'SF/PF',h:'',w:''},
- 3:{pos:'PG',h:'',w:''},
- 4:{pos:'SG',h:'',w:''},
- 6:{pos:'SG/SF',h:'',w:''},
- 8:{pos:'SF',h:'',w:''},
- 11:{pos:'PG',h:'',w:''},
- 13:{pos:'C',h:'',w:''},
- 15:{pos:'PF',h:'',w:''},
- 16:{pos:'SG/SF',h:'',w:''},
- 27:{pos:'SG/SF',h:'',w:''},
- 33:{pos:'PG/SG',h:'',w:''},
- 43:{pos:'SG/SF',h:'',w:''},
- 67:{pos:'PF/C',h:'',w:''},
+ 1:{pos:'SG',h:171,w:''},
+ 2:{pos:'SF/PF',h:177,w:''},
+ 3:{pos:'PG',h:167.5,w:''},
+ 4:{pos:'SG',h:168.5,w:''},
+ 6:{pos:'SG/SF',h:177,w:''},
+ 8:{pos:'SF',h:169.5,w:''},
+ 11:{pos:'PG',h:163.5,w:''},
+ 13:{pos:'C',h:179.5,w:''},
+ 15:{pos:'PF',h:180.5,w:''},
+ 16:{pos:'SG/SF',h:171,w:''},
+ 27:{pos:'SG/SF',h:168,w:''},
+ 33:{pos:'PG/SG',h:171,w:''},
+ 43:{pos:'SG/SF',h:172,w:''},
+ 67:{pos:'PF/C',h:171.5,w:''},
  timockova:{pos:'PG',h:''}
 };
 
@@ -129,7 +129,7 @@ if($('sched'))$('sched').innerHTML=GAMES.map(g=>{const p=g.us!==null;
 
 const POS={};
 const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd">–</span>';
-  return{pos:b.pos?b.pos:e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
+  return{pos:b.pos?b.pos:e,h:b.h?(EN?String(b.h):String(b.h).replace('.',','))+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
 
 if($('ros1')){const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
   const ros=[...PLAYERS.map(p=>({no:p[0],name:p[1],id:p[0]})),...nw].sort((a,b)=>(a.no||999)-(b.no||999));

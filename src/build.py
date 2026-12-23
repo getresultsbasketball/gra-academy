@@ -123,7 +123,7 @@ if($('sched'))$('sched').innerHTML=GAMES.map(g=>{const p=g.us!==null;
 
 const POS={};
 const bio=n=>{const b=(typeof BIO!=='undefined'&&BIO[n])||{},e='<span class="tbd">–</span>';
-  return{pos:b.pos?b.pos:e,h:b.h?b.h+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
+  return{pos:b.pos?b.pos:e,h:b.h?(EN?String(b.h):String(b.h).replace('.',','))+' cm':e,w:b.w?b.w+' kg':e,has:!!(b.pos||b.h)}};
 
 if($('ros1')){const nw=(typeof NEWP!=='undefined'?NEWP:[]).filter(x=>!PLAYERS.some(p=>p[1]===x.name));
   const ros=[...PLAYERS.map(p=>({no:p[0],name:p[1],id:p[0]})),...nw].sort((a,b)=>(a.no||999)-(b.no||999));
