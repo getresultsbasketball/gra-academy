@@ -80,5 +80,5 @@ const BIO={
  33:{pos:'PG/SG',h:171,w:''},
  43:{pos:'SG/SF',h:172,w:''},
  67:{pos:'PF/C',h:171.5,w:''},
- timockova:{pos:'PG',h:''}
+ timockova:{pos:'PG',h:168}
 };
