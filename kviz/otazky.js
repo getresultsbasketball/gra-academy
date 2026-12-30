@@ -1,5 +1,5 @@
 /* Základná sada otázok. Prvá odpoveď je vždy správna, hra poradie sama zamieša.
-   Odpovede 2 až 4. Tréner si môže otázky upraviť aj priamo v hre (uložia sa v jeho prehliadači).
+   Odpovede 2 až 4. Otvorená otázka bez bodov nemá odpovede: { q: '...', otv: true }. Tréner si môže otázky upraviť aj priamo v hre (uložia sa v jeho prehliadači).
    Pravidlá: FIBA Official Basketball Rules 2026. Údaje o tíme: src/data.js. */
 const OTAZKY = [
   { q: 'O koľko percent chceme byť každý deň lepšie?', a: ['1 %', '5 %', '10 %', '50 %'] },

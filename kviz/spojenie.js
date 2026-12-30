@@ -57,6 +57,8 @@ function h(tag, attrs, ...deti) {
   return e;
 }
 const PIS = ['A', 'B', 'C', 'D'];
-const LIMIT_MENA = 14;
+const LIMIT_MENA = 14, LIMIT_TEXTU = 80;
+/* jednopísmenové slovo neostane samo na konci riadku */
+const nb = t => t.replace(/(^|\s)([aikosuvz]) /gi, '$1$2\u00a0');
 /* 1 bod, 2 až 4 body, 5 a viac bodov */
 const body = n => n + (n === 1 ? ' bod' : n > 1 && n < 5 ? ' body' : ' bodov');
