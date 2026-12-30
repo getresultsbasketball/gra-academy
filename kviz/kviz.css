@@ -31,8 +31,7 @@ textarea{width:100%;font-size:21px;resize:none}
 .vstup h1{margin-bottom:10px}
 .vstup label{font:500 19px/1.2 var(--hd);margin-top:14px}
 .vstup input{font-size:24px;width:100%}
-#kod{font:400 40px/1.1 var(--sl)}
-#kod::placeholder{color:#999}
+#kod{font:400 34px/1.1 var(--sl);text-transform:uppercase}
 .vstup .btn{margin-top:8px;padding:19px;font-size:23px}
 .err{font-weight:700;min-height:1.45em}
 .otm{flex:1;display:flex;flex-direction:column;gap:16px;padding:18px 16px 16px}
@@ -55,7 +54,7 @@ textarea{width:100%;font-size:21px;resize:none}
 .lobby{display:flex;flex-wrap:wrap;gap:clamp(24px,4.4vw,80px);align-items:center;margin-bottom:clamp(16px,2vw,34px)}
 .qr{width:clamp(180px,23vw,380px);background:#fff;padding:clamp(12px,1.3vw,22px)}.qr svg{display:block;width:100%;height:auto}
 .adr{font:500 clamp(24px,3vw,50px)/1.15 var(--hd);overflow-wrap:anywhere}
-.kod{font:400 clamp(60px,9.6vw,165px)/1.05 var(--sl);color:var(--gold)}
+.kod{font:400 clamp(50px,7vw,122px)/1.1 var(--sl);color:var(--gold)}
 .mena{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.2vw,38px)}
 .mena button{background:none;border:0;padding:2px 0;font:600 clamp(24px,2.5vw,42px)/1.25 var(--hd)}
 .mena button:hover{text-decoration:line-through}

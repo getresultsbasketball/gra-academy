@@ -4,8 +4,16 @@ const ukaz = (...x) => app.replaceChildren(...x);
 const citaj = (sklad, k) => { try { return JSON.parse(sklad.getItem(k)); } catch { return null; } };
 const PAUZA = 3000, REZERVA = 1200; // príprava pred otázkou; čas navyše na príchod posledných odpovedí
 
-const zaklad = () => OTAZKY.map(o => ({ ...o, a: o.a && [...o.a], on: true }));
-let sada = citaj(localStorage, 'kviz-otazky') || zaklad();
+/* otázky sa odomknú heslom trénera, v čitateľnej podobe na webe nie sú */
+let banka = typeof OTAZKY === 'undefined' ? null : OTAZKY;
+async function odomkni(heslo) {
+  const z = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(heslo), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: z(BANKA.s), iterations: 600000 }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  banka = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: z(BANKA.iv) }, key, z(BANKA.d))));
+}
+const zaklad = () => banka.map(o => ({ ...o, a: o.a && [...o.a], on: true }));
+let sada = [];
 let limit = citaj(localStorage, 'kviz-limit') || 20;
 let g = null, sp = null, online = 0, n = 0;
 const ulozSadu = () => { localStorage.setItem('kviz-otazky', JSON.stringify(sada)); localStorage.setItem('kviz-limit', limit); };
@@ -64,7 +72,7 @@ const nahodne = max => crypto.getRandomValues(new Uint32Array(1))[0] % max;
 function novaHra() {
   const stare = g && g.kod;
   const hracky = g ? Object.fromEntries(Object.entries(g.p).map(([id, p]) => [id, { m: p.m, s: 0 }])) : {};
-  g = { h: String(nahodne(1e9)), kod: stare || String(100000 + nahodne(900000)), f: 'lobby', i: -1, ot: sada.filter(o => o.on && platna(o)).map(zamiesaj), limit, p: hracky, von: g ? g.von : [], od: 0, vznik: Date.now() };
+  g = { h: String(nahodne(1e9)), kod: stare || Array.from({ length: 8 }, () => ZNAKY[nahodne(ZNAKY.length)]).join(''), f: 'lobby', i: -1, ot: sada.filter(o => o.on && platna(o)).map(zamiesaj), limit, p: hracky, von: g ? g.von : [], od: 0, vznik: Date.now() };
   spusti();
 }
 
@@ -162,7 +170,7 @@ setInterval(vysli, 1500); // pravidelne, aby sa chytil aj mobil, ktorý na chví
 
 /* ---------- vykreslenie ---------- */
 const stavSpojenia = () => { kto.textContent = !g ? '' : !online ? 'Hľadám spojenie' : (g.f === 'lobby' ? 'Pripojené: ' + Object.keys(g.p).length : g.f === 'koniec' ? '' : `Otázka ${g.i + 1} z ${g.ot.length} | Kód ${kodText()}`); };
-const kodText = () => g.kod.slice(0, 3) + ' ' + g.kod.slice(3);
+const kodText = () => g.kod.slice(0, 4) + ' ' + g.kod.slice(4);
 function cas() {
   const t = document.getElementById('cas'); if (!t) return;
   const z = Math.max(0, g.limit - (Date.now() - g.od) / 1000);
@@ -222,5 +230,21 @@ addEventListener('keydown', e => {
   e.preventDefault(); dalej();
 });
 
-const rozohrana = citaj(sessionStorage, 'kviz-hra');
-if (rozohrana && Date.now() - rozohrana.vznik < 3 * 3600e3) { g = rozohrana; spusti(); } else uvod();
+function start() {
+  sada = citaj(localStorage, 'kviz-otazky') || zaklad();
+  const rozohrana = citaj(sessionStorage, 'kviz-hra');
+  if (rozohrana && Date.now() - rozohrana.vznik < 3 * 3600e3) { g = rozohrana; spusti(); } else uvod();
+}
+function zamok() {
+  const pole = h('input', { id: 'heslo', type: 'password', autocomplete: 'current-password', 'aria-label': 'Heslo trénera', placeholder: 'Heslo trénera' }), err = h('p', { class: 'err', role: 'alert' });
+  ukaz(h('form', { class: 'uvod', onsubmit: async e => {
+    e.preventDefault(); err.textContent = '';
+    const x = pole.value.trim().toUpperCase();
+    try { await odomkni(x); } catch { err.textContent = 'Heslo nesedí.'; pole.select(); return; }
+    localStorage.setItem('kviz-heslo', x); start();
+  } }, h('h1', { lang: 'en' }, 'GRA Quiz'), h('div', { class: 'riadok' }, pole, h('button', { class: 'btn' }, 'Odomknúť')), err));
+  pole.focus();
+}
+if (banka) start();
+else if (localStorage.getItem('kviz-heslo')) odomkni(localStorage.getItem('kviz-heslo')).then(start, zamok);
+else zamok();

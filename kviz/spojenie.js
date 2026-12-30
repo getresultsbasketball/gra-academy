@@ -1,7 +1,7 @@
 /* Spojenie medzi tabuľou trénera a mobilmi.
    Hra nemá vlastný server. Správy idú cez dva verejné MQTT servery naraz, takže výpadok jedného nevadí.
    Sú to verejné servery bez záruky, preto sú správy zašifrované kľúčom odvodeným z kódu hry
-   a posiela sa len prezývka a odpovede. Šesťmiestny kód nie je silné heslo: nič osobné sem nepatrí. */
+   (8 náhodných znakov, pre každú hru nový) a posiela sa len prezývka a odpovede. */
 if (location.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(location.hostname))
   location.replace(location.href.replace(/^http:/, 'https:'));
 
@@ -12,7 +12,7 @@ async function spojenie(kod, rola, onSprava, onStav) {
   const enc = new TextEncoder(), dec = new TextDecoder();
   const base = await crypto.subtle.importKey('raw', enc.encode(kod), 'PBKDF2', false, ['deriveBits']);
   const bits = new Uint8Array(await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('gra-kviz-1'), iterations: 60000 }, base, 384));
+    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('gra-kviz-1'), iterations: 300000 }, base, 384));
   const key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']);
   const tema = 'gra-kviz/' + [...bits.slice(32)].map(b => b.toString(16).padStart(2, '0')).join('');
   const von = `${tema}/${rola}`, dnu = `${tema}/${rola === 'tabula' ? 'hracka' : 'tabula'}`;
@@ -56,6 +56,9 @@ function h(tag, attrs, ...deti) {
   e.append(...deti.flat().filter(d => d != null && d !== false));
   return e;
 }
+/* kód hry: bez znakov, ktoré sa pletú (0 O, 1 I L) */
+const ZNAKY = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', KOD = new RegExp(`^[${ZNAKY}]{8}$`);
+const upravKod = t => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const PIS = ['A', 'B', 'C', 'D'];
 const LIMIT_MENA = 14, LIMIT_TEXTU = 80;
 /* jednopísmenové slovo neostane samo na konci riadku */

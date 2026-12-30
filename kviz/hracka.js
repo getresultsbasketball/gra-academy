@@ -13,14 +13,14 @@ function vstup(chyba) {
   clearInterval(opak); clearTimeout(cakanie);
   if (sp) sp.zavri();
   sp = null; hra = null; hraId = null; kreslene = ''; posledna = 0; otazka = -1; volba = null; kto.textContent = '';
-  const zLinku = (location.hash.match(/^#(\d{6})$/) || [])[1];
-  const kod = h('input', { id: 'kod', inputmode: 'numeric', autocomplete: 'off', maxlength: 6, placeholder: '000000', value: zLinku || ja.kod });
+  const zLinku = KOD.test(upravKod(location.hash)) && upravKod(location.hash);
+  const kod = h('input', { id: 'kod', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', maxlength: 9, value: zLinku || ja.kod });
   const meno = h('input', { id: 'meno', autocomplete: 'off', maxlength: LIMIT_MENA, value: ja.meno });
   const err = h('p', { class: 'err', role: 'alert' }, chyba || '');
   ukaz(h('form', { class: 'vstup', onsubmit: e => {
     e.preventDefault();
-    const k = kod.value.trim(), m = meno.value.trim().replace(/\s+/g, ' ');
-    if (!/^\d{6}$/.test(k)) { err.textContent = 'Kód má 6 číslic.'; kod.focus(); return; }
+    const k = upravKod(kod.value), m = meno.value.trim().replace(/\s+/g, ' ');
+    if (!KOD.test(k)) { err.textContent = 'Kód má 8 znakov, pozri na tabuľu.'; kod.focus(); return; }
     if (!m) { err.textContent = 'Napíš prezývku.'; meno.focus(); return; }
     if (k !== ja.kod) ja.id = crypto.randomUUID().slice(0, 8);
     ja.kod = k; ja.meno = m; ja.hra = true; uloz(); pripoj();
@@ -112,5 +112,5 @@ document.addEventListener('visibilitychange', () => {
   if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {});
 });
 
-const kodLinku = location.hash.slice(1);
+const kodLinku = upravKod(location.hash);
 if (ja.hra && ja.meno && (!kodLinku || kodLinku === ja.kod)) pripoj(); else vstup();
