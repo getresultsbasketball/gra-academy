@@ -95,7 +95,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const dt=s=>{const x=new Date(s+'T12:00:00');return DAYS[x.getDay()]+' '+x.getDate()+(EN?' '+MON[x.getMonth()]:'. '+(x.getMonth()+1)+'.')};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pl=GAMES.filter(g=>g.us!==null),w=pl.filter(g=>g.us>g.o).length,rec=w+'-'+(pl.length-w),nx=GAMES.find(g=>g.us===null);
-const LOGOS=[['BKM Bardejov','bbj'],['YOUNG ANGELS','yke'],['BAM Poprad','app'],['BA Čaňa','can'],['BKM Lučenec','luc'],['MBK Ružomberok','mrk'],['HB ','hba']];
+const LOGOS=[['BKM Bardejov','bbj'],['YOUNG ANGELS','yke'],['BAM Poprad','app'],['BA Čaňa','can'],['BKM Lučenec','luc'],['MBK Ružomberok','mrk'],['HB ','hba'],['Tygři','tyg']];
 const lg=(n,c)=>{const m=LOGOS.find(([k])=>n.startsWith(k));return m?`<img class="tl${c?' '+c:''}" src="${BASE}assets/teams/${m[1]}.png" alt="" width="40" height="40" loading="lazy">`:`<span class="tl tli${c?' '+c:''}" aria-hidden="true">${esc(n.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`};
 const vs=g=>esc(g.op);
 const mu=g=>g.m?`https://slovakbasket.sk/sk/stats/matches/11649/kadetky-u17/match/${g.m}/${g.us!==null?'overview':'preview'}`:'';
