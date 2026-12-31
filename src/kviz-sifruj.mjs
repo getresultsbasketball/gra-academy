@@ -10,4 +10,7 @@ const k = await crypto.subtle.importKey('raw', enc.encode(heslo), 'PBKDF2', fals
 const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: s, iterations: 600000 }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
 const d = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(otazky)));
 fs.writeFileSync(new URL('../kviz/banka.js', import.meta.url), `/* Otázky zašifrované heslom trénera. Vytvára src/kviz-sifruj.mjs. */\nconst BANKA = ${JSON.stringify({ s: b64(s), iv: b64(iv), d: b64(d) })};\n`);
+// nové číslo verzie, aby prehliadač nedržal staré otázky
+const t = new URL('../kviz/trener.html', import.meta.url);
+fs.writeFileSync(t, fs.readFileSync(t, 'utf8').replace(/banka\.js\?v=\d+/, 'banka.js?v=' + Date.now()));
 console.log('otázok:', otazky.length);
